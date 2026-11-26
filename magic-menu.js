@@ -8,20 +8,3 @@ document.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
-
-const switcher = document.querySelector('.finder-switch');
-if (switcher) {
-  const choices = [...switcher.querySelectorAll('button')];
-  function selectGroup(active) {
-    for (const choice of choices) {
-      const selected = choice === active;
-      choice.setAttribute('aria-pressed', String(selected));
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = !selected;
-    }
-  }
-  for (const choice of choices) {
-    choice.addEventListener('click', () => selectGroup(choice));
-  }
-  selectGroup(choices[0]);
-  switcher.hidden = false;
-}
