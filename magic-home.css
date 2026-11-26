@@ -23,3 +23,84 @@
 @media(max-width:700px){.home-sections #reviews{top:73.03%}}
 .portfolio-shortcuts{background:#101010;color:#eee}.portfolio-shortcuts nav{max-width:1160px;margin:auto;display:flex;gap:20px;padding:0 5%}.portfolio-shortcuts a{display:inline-flex;align-items:center;min-height:44px}.portfolio-frames{position:relative}#cases{position:absolute;top:16.52%;scroll-margin-top:16px}@media(max-width:700px){#cases{top:22.17%}}
 @media(max-width:369px){.magic-phone{font-size:14px}.magic-phone small{font-size:11px}.magic-call{font-size:12px;padding:12px 8px}}
+/* Main screen and repair catalogue */
+body:has(.home-art){background:#000}
+.repair-hero{margin:0;text-align:center;padding:clamp(30px,4vw,64px) 0 0;background:#000}
+.repair-hero h1{width:min(92%,1083px);margin:0 auto}
+.repair-hero h1 img{display:block;width:100%;height:auto}
+.repair-hero p{max-width:36em;margin:20px auto;color:#d7d8db;font-size:clamp(15px,1.5vw,19px);padding:0 12px}
+.repair-actions{display:flex;gap:12px;align-items:center;justify-content:center}
+.repair-actions a,.finder-search button{border-radius:12px;font:inherit;font-weight:600;padding:12px 22px;text-decoration:none}
+.book-repair{background:#008644;color:white}.browse-repair{background:#171a20;color:white;border:1px solid #41434e}
+.repair-hero .hero-laptop{display:block;width:min(100%,1160px);height:auto;margin:0 auto;pointer-events:none}
+.repair-finder,.repair-contact{width:min(1160px,92%);margin:0 auto clamp(48px,7vw,100px)}
+.finder-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.repair-finder h2,.repair-contact h2{font-size:clamp(25px,3.3vw,48px);line-height:1.15;margin:0;letter-spacing:-.035em}
+.finder-top>a,.contact-methods>a:last-child{color:#b6baff;text-underline-offset:4px}
+.finder-switch{display:inline-flex;gap:4px;padding:4px;background:#17171e;border-radius:14px;margin:20px 0 16px}
+.finder-switch button,.finder-search input,.finder-search button{color:white;font:inherit}
+.finder-switch button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:transparent;cursor:pointer}
+.finder-switch button[aria-pressed=true]{background:#3d3e91;font-weight:600}
+.device-list,.issue-list{display:grid;gap:12px}
+.device-list{grid-template-columns:repeat(12,minmax(0,1fr))}.device-list a{grid-column:span 3}.device-list a:nth-child(-n+2){grid-column:span 6}
+.device-list a,.issue-list a{background:linear-gradient(155deg,#25263b,#111118 75%);border:1px solid #333442;color:white;text-decoration:none;border-radius:18px;padding:18px;overflow:hidden;transition:border-color .15s}
+.device-list a:hover,.issue-list a:hover{border-color:#989ce9}
+.device-list a{display:flex;flex-direction:column-reverse;align-items:center;justify-content:space-between;font-weight:600}
+.device-list img{display:block;width:100%;height:clamp(90px,10vw,140px);object-fit:contain;margin-bottom:12px}
+.issue-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.issue-list a{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.issue-list span,.repair-contact p,.contact-methods span{color:#c2c4cf}
+.repair-finder [hidden]{display:none}
+.finder-search{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:16px;padding:14px 18px;background:#111217;border:1px solid #333442;border-radius:16px}
+.finder-search label{font-weight:600}.finder-search input{min-width:0;padding:10px 12px;border:1px solid #454652;border-radius:9px;background:#08090d}
+.finder-search button{padding:10px 20px;border:0;background:#353795;cursor:pointer}
+.home-sections #reviews{top:78.5901%}
+.repair-contact{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,4vw,54px);border:1px solid #37394a;border-radius:22px;background:linear-gradient(115deg,#202035,#101118);margin-bottom:36px}
+.repair-contact p{max-width:42ch;margin:14px 0 0}.contact-methods{display:grid;gap:6px}.contact-methods a:first-child{font-size:clamp(20px,2vw,29px);font-weight:650;text-decoration:none}
+@media(max-width:900px){.device-list{grid-template-columns:repeat(3,1fr)}.issue-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.home-sections #reviews{top:88.1314%}.repair-contact{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){
+.repair-hero h1{max-width:360px}.repair-hero p{max-width:32ch}
+.repair-actions{gap:6px}.repair-actions a{font-size:14px;padding:12px 14px}.repair-hero .hero-laptop{margin:8px auto 18px}
+.finder-top{align-items:flex-start;flex-direction:column;gap:7px}.finder-top>a{font-size:14px}
+.device-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.device-list img{height:86px}.device-list a,.issue-list a{padding:14px}.issue-list{grid-template-columns:1fr}.issue-list a{gap:3px}
+.finder-search{grid-template-columns:1fr auto;gap:8px;padding:12px}.finder-search label{grid-column:1/-1}.finder-search button{padding:10px 14px}
+}
+@media(min-width:1441px){.magic-header{padding-inline:140px}}
+.search-page{background:#000}.service-search{padding:clamp(24px,5vw,68px) 0}.service-search h1{font-size:clamp(36px,5vw,64px);margin:0 0 22px}
+.service-search form{max-width:760px}.service-search label{display:block;margin-bottom:8px;color:#d2d4dc}
+.service-search #q{background:#171820;border-color:#545569;padding:14px 16px}
+.search-samples,#no-matches:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.search-samples a,#no-matches a{padding:9px 14px;border:1px solid #414352;border-radius:20px;text-decoration:none}
+.service-search #results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:10px}
+.service-search #results a{padding:14px 18px;height:100%;border:1px solid #303140;background:#171821;border-radius:12px;text-decoration:none}
+.service-search a:hover{border-color:#9a9cde}
+
+.compact-call{display:none}
+.magic-header nav [aria-current=page]{text-decoration:underline;text-underline-offset:5px}
+.finder-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
+.finder-links a{display:inline-flex;align-items:center;min-height:44px;color:#c6c8dc;text-decoration:underline;text-underline-offset:4px}
+.device-list a{position:relative;isolation:isolate;align-items:flex-start;font-size:clamp(16px,1.65vw,24px);letter-spacing:-.025em;line-height:1.18;background:radial-gradient(ellipse at 70% 15%,#232637 0%,#14151d 75%);border-color:#353744}
+.device-list a:first-child{background:radial-gradient(ellipse at 78% 46%,#283d65,#171a32 55%,#171822)}
+.device-list a:nth-child(2){background:radial-gradient(ellipse at 76% 44%,#374c53,#1b2530 54%,#181a23)}
+.device-list img{align-self:center}.device-list a:hover,.device-list a:focus-visible{border-color:#a8aaff}
+.tablet-art{display:block;align-self:center;margin:14px auto 23px;width:clamp(98px,10vw,150px);aspect-ratio:4/3;border:5px solid #090b12;outline:1px solid #9095a4;border-radius:10px;transform:rotate(-9deg);box-shadow:3px 4px 0 #343946,0 10px 18px #0007;background:#34306b url(assets/57a0234eaa2e389df576f26de6be33d40a508b20.png) center/cover}
+@media(min-width:901px){
+.device-list a:nth-child(-n+2){min-height:184px;justify-content:flex-start;padding:22px 26px}
+.device-list a:nth-child(-n+2) span{max-width:47%;font-size:clamp(25px,2.4vw,35px)}
+.device-list a:nth-child(-n+2) img{position:absolute;right:3%;top:5%;height:92%;width:49%}
+}
+@media(max-width:900px){
+.magic-bar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px}
+.magic-header{padding:9px 4%}.magic-bar .magic-mark{width:min(100%,160px)}
+.magic-bar .magic-call{display:none}
+.magic-bar .magic-phone{grid-column:2;grid-row:1;display:grid;place-items:center;font-size:0;min-height:44px}
+.magic-phone small{display:none}.compact-call{display:block;color:#ededf6;font-size:14px}
+.magic-search{grid-column:3;width:44px;height:44px}.magic-menu{grid-column:4}
+.magic-menu summary{width:44px;height:44px}.magic-menu nav{top:100%;right:4%;max-height:70vh;overflow:auto}
+.device-list a,.device-list a:nth-child(-n+2){grid-column:auto}
+.tablet-art{margin:7px auto 17px;width:100px}
+}
+@media(max-width:650px){.device-list a{align-items:center}.finder-links{gap:0 16px}.finder-links a{font-size:14px}.repair-hero{padding-top:28px}.tablet-art{width:90px}}
+#requested-service{display:inline-flex;border-radius:8px;background:#222337;color:#dbddff;padding:6px 12px}#requested-service[hidden]{display:none}
