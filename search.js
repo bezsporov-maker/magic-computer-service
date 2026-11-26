@@ -1,17 +1,17 @@
 const pages = [
  ['apple','Ремонт Apple','эппл эпл айфон iphone ipad macbook imac макбук айпад'],
- ['laptops','Ремонт ноутбуков','ноутбук laptop ноут'],
+ ['laptops','Ремонт ноутбуков','ноутбук ноутбука laptop ноут не включается не заряжается'],
  ['page-2','Ремонт компьютеров','пк компьютер компьютера pc'],
  ['phones','Ремонт телефонов','смартфон телефон телефона'],
  ['tablets','Ремонт планшетов','планшет планшета'],
  ['tv','Ремонт телевизоров','тв телевизор телевизора'],
- ['cleaning','Очистка загрязнений','чистка пыль пыли очистить'],
- ['page-24','Апгрейд компьютера','модернизация обновление комплектующие'],
- ['page-3','Программное обеспечение','по установка windows виндовс восстановление драйверов'],
+ ['cleaning','Очистка загрязнений','чистка пыль пыли очистить забился пылью шумит вентилятор чистка компьютера ноутбука'],
+ ['page-24','Апгрейд компьютера','модернизация обновление комплектующие тормозит ускорить компьютер медленно работает пк'],
+ ['page-3','Программное обеспечение','по установка windows виндовс винда восстановление восстановить переустановка не загружается не запускается систему система'],
  ['page-4','Настройка драйверов','драйвер драйверы установка'],
  ['page-5','Драйверы видеоустройств','видеокарта графика монитор'],
  ['page-6','Драйверы видеокарты NVIDIA','geforce видеокарта nvidia'],
- ['page-8','Компьютер не включается','неисправность проблема поломка диагностика'],
+ ['page-8','Компьютер не включается','неисправность проблема поломка диагностика не включается пк не запускается компьютер'],
  ['page-9','Статус заявки','заказ проверить'],
  ['page-10','Вызвать мастера','вызов мастер выезд домой'],
  ['page-11','Оформление записи','запись заказ'],
@@ -29,8 +29,9 @@ const pages = [
 const field=document.querySelector('#q'),list=document.querySelector('#results'),statusLine=document.querySelector('#status');
 const normalize=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
 function show(){
- const words=normalize(field.value).split(/\s+/).filter(Boolean);
+ const words = normalize(field.value).match(/[а-яa-z0-9]+/gu) || [];
  const matches=pages.filter(([,title,terms])=>words.every(word=>normalize(title+' '+terms).includes(word)));
+ document.querySelector("#no-matches").hidden = matches.length > 0;
  list.replaceChildren();
  for(const [path,title] of matches){
   const item=document.createElement('li'),link=document.createElement('a');
@@ -41,4 +42,11 @@ function show(){
  statusLine.textContent=!words.length?'Услуги и разделы':matches.length?'Найдено: '+matches.length:'Ничего не найдено. Попробуйте другое название.';
 }
 field.value=new URLSearchParams(location.search).get('q')||'';
-field.addEventListener('input',show);show();
+field.addEventListener('input', () => {
+ const url = new URL(location.href);
+ if (field.value) url.searchParams.set('q', field.value);
+ else url.searchParams.delete('q');
+ history.replaceState(null, '', url);
+ show();
+});
+show();
