@@ -21,7 +21,8 @@ const pages = [
  ['page-16','Часто задаваемые вопросы','faq фак ответы'],
  ['page-17','Контакты','адрес телефон почта время работы'],
  ['page-18','Бонусы и акции','скидки бонус акция'],
- ['page-20','Портфолио','примеры работ'],
+ ['page-20','Портфолио','примеры работ кейсы'],
+ ['index#reviews','Отзывы','отзывы клиентов мнения о ремонте'],
  ['page-21','История','история'],
  ['services','Услуги и цены','стоимость прайс каталог']
 ];
@@ -33,7 +34,9 @@ function show(){
  list.replaceChildren();
  for(const [path,title] of matches){
   const item=document.createElement('li'),link=document.createElement('a');
-  link.href=path+'.html';link.textContent=title;item.append(link);list.append(item);
+  const [page, section] = path.split('#');
+  link.href = page + '.html' + (section ? '#' + section : '');
+  link.textContent=title;item.append(link);list.append(item);
  }
  statusLine.textContent=!words.length?'Услуги и разделы':matches.length?'Найдено: '+matches.length:'Ничего не найдено. Попробуйте другое название.';
 }
